@@ -3,1080 +3,671 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leticia Vázquez Reyes · Galería de obra pictórica</title>
-  <meta name="description" content="Galería virtual de la obra al óleo de la Dra. Leticia Vázquez Reyes: médica de profesión, pintora por vocación. Recorre las salas, conoce a los maestros que la inspiran y solicita una obra.">
-  <meta name="theme-color" content="#efebe3">
-  <meta property="og:title" content="Leticia Vázquez Reyes · Galería">
-  <meta property="og:description" content="Óleo, luz y tierra. Una galería virtual en tres salas.">
-  <meta property="og:image" content="imagenes/2.jpeg">
+  <title>Leticia Vázquez Reyes · Obra al óleo</title>
+  <meta name="description" content="Conoce la obra al óleo de la Dra. Leticia Vázquez Reyes, médica en Puebla y pintora. Ocho obras en tres salas: la tierra, el claroscuro y lo nuestro.">
+  <meta name="theme-color" content="#f5edcf">
+  <meta property="og:title" content="Leticia Vázquez Reyes · Obra al óleo">
+  <meta property="og:description" content="Ocho obras al óleo en tres salas: la tierra, el claroscuro y lo nuestro.">
+  <meta property="og:image" content="imagenes/4.jpeg">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --muro: #efebe3;
-      --muro-2: #e5dfd3;
-      --papel: #fbf9f4;
-      --tinta: #1d1a16;
-      --tinta-suave: #5a5248;
-      --linea: rgba(29, 26, 22, 0.14);
-      --oro: #8a5c14;
-      --oro-claro: #c9a35a;
-      --noche: #121013;
-      --noche-2: #1b181c;
-      --marfil: #eee7da;
+      --trigo: #f5edcf;
+      --trigo-2: #ece2bb;
+      --tinta: #000;
+      --tinta-2: #3d3a30;
+      --mostaza: #d4a020;
+      --carmin: #9f1a1d;
+      --ultramar: #1c3784;
+      --blanco: #fffdf4;
 
-      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-      --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
-
-      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-      --ancho: 1240px;
-      --gutter: clamp(16px, 4vw, 48px);
-
-      --z-nav: 10;
-      --z-menu: 20;
+      --letra: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --ancho: 1320px;
+      --borde: clamp(16px, 4vw, 56px);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     * { margin: 0; padding: 0; }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
     body {
-      background: var(--muro);
+      background: var(--trigo);
       color: var(--tinta);
-      font-family: var(--sans);
-      font-size: 1rem;
-      line-height: 1.65;
+      font-family: var(--letra);
+      font-optical-sizing: auto;
+      font-size: 1.0625rem;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
     }
 
     img { display: block; max-width: 100%; height: auto; }
     a { color: inherit; }
-    button { font: inherit; color: inherit; cursor: pointer; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
 
-    :focus-visible {
-      outline: 2px solid var(--oro);
-      outline-offset: 3px;
-    }
+    :focus-visible { outline: 3px solid var(--ultramar); outline-offset: 3px; }
 
     .saltar {
-      position: absolute;
-      left: 16px;
-      top: -60px;
-      background: var(--tinta);
-      color: var(--papel);
-      padding: 10px 16px;
-      z-index: 100;
-      text-decoration: none;
+      position: absolute; left: 16px; top: -80px; z-index: 100;
+      background: var(--tinta); color: var(--trigo); padding: 12px 18px; text-decoration: none;
     }
     .saltar:focus { top: 12px; }
 
-    .envoltura {
-      width: 100%;
-      max-width: var(--ancho);
-      margin: 0 auto;
-      padding: 0 var(--gutter);
+    .caja { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 var(--borde); }
+
+    /* ---------- Tipos ---------- */
+    .t-gigante {
+      font-weight: 700;
+      font-size: clamp(3.2rem, 9vw, 8.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.035em;
     }
-
-    .seccion { padding: clamp(72px, 12vw, 152px) 0; }
-
-    .rotulo {
-      font-family: var(--sans);
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--oro);
-    }
-
-    .titulo {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(2.2rem, 5.5vw, 4rem);
-      line-height: 1.05;
-      letter-spacing: -0.01em;
+    .t-titulo {
+      font-weight: 700;
+      font-size: clamp(2.3rem, 5.2vw, 4.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
       text-wrap: balance;
     }
-
-    .titulo em { font-style: italic; color: var(--oro); }
-
-    .entrada {
-      max-width: 60ch;
-      color: var(--tinta-suave);
-      font-size: 1.0625rem;
+    .t-sub {
+      font-weight: 600;
+      font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+    .t-grande {
+      font-weight: 400;
+      font-size: clamp(1.35rem, 2.3vw, 1.85rem);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
       text-wrap: pretty;
     }
+    .t-chico { font-size: 0.9375rem; line-height: 1.45; }
 
-    .cabecera-seccion {
-      display: grid;
-      gap: 18px;
-      margin-bottom: clamp(40px, 6vw, 72px);
+    /* ---------- Botones ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 52px; padding: 0 26px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      border: 2px solid var(--tinta);
+      background: var(--tinta); color: var(--trigo);
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .btn--borde { background: transparent; color: var(--tinta); }
+    .btn--claro { border-color: var(--blanco); background: transparent; color: var(--blanco); }
+    .btn:active { transform: translateY(1px); }
+    @media (hover: hover) {
+      .btn:hover { background: var(--blanco); color: var(--tinta); }
+      .btn--borde:hover { background: var(--tinta); color: var(--trigo); }
+      .btn--claro:hover { background: var(--blanco); color: var(--tinta); }
     }
 
-    /* ---------- Navegación ---------- */
+    /* ---------- Cabecera ---------- */
+    .cabecera {
+      position: sticky; top: 0; z-index: 10;
+      background: var(--trigo);
+      display: flex; align-items: stretch; justify-content: space-between;
+      min-height: 84px;
+    }
+    .cabecera > nav { display: flex; align-items: center; }
     .nav {
-      position: sticky;
-      top: 0;
-      z-index: var(--z-nav);
-      background: color-mix(in srgb, var(--muro) 88%, transparent);
-      backdrop-filter: saturate(1.2) blur(10px);
-      -webkit-backdrop-filter: saturate(1.2) blur(10px);
-      border-bottom: 1px solid var(--linea);
-    }
-
-    .nav .envoltura {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 64px;
-      gap: 24px;
-    }
-
-    .marca {
-      font-family: var(--serif);
-      font-size: 1.25rem;
-      font-weight: 600;
-      text-decoration: none;
-      letter-spacing: 0.01em;
-      white-space: nowrap;
-    }
-    .marca span { color: var(--oro); font-style: italic; font-weight: 500; }
-
-    .nav-enlaces {
-      display: flex;
-      gap: clamp(16px, 2.4vw, 32px);
+      display: flex; align-items: center; gap: clamp(18px, 2.6vw, 40px);
+      padding-left: var(--borde);
       list-style: none;
     }
+    .nav a { text-decoration: none; font-weight: 500; padding: 10px 0; }
+    @media (hover: hover) { .nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; } }
 
-    .nav-enlaces a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      text-decoration: none;
-      color: var(--tinta-suave);
-      padding: 8px 0;
-      transition: color 160ms ease;
+    .sello {
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-end;
+      background: var(--tinta); color: var(--trigo);
+      padding: 10px 18px; min-width: 128px;
+      text-decoration: none; text-align: right;
+      font-weight: 600; font-size: 1.05rem; line-height: 1;
+      letter-spacing: -0.01em;
     }
+    .sello span { display: block; }
+    .sello small { font-size: 0.7rem; font-weight: 400; margin-top: 8px; }
 
-    @media (hover: hover) {
-      .nav-enlaces a:hover { color: var(--tinta); }
-    }
+    .btn-menu { display: none; width: 52px; align-items: center; justify-content: center; margin-left: var(--borde); }
+    .btn-menu svg { width: 26px; height: 26px; }
 
-    .btn-menu {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border: 1px solid var(--linea);
-      background: transparent;
-      border-radius: 999px;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn-menu svg { width: 18px; height: 18px; }
+    /* ---------- Portada ---------- */
+    .portada { position: relative; padding: 12px 0 clamp(64px, 9vw, 120px); overflow: hidden; }
 
-    /* ---------- Entrada / Hero ---------- */
-    .hero {
+    .portada-escena {
       position: relative;
-      padding: clamp(48px, 9vw, 120px) 0 clamp(72px, 10vw, 128px);
-      overflow: hidden;
-    }
-
-    .hero .envoltura {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: clamp(40px, 7vw, 96px);
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+      max-width: 1440px;
+      margin: 0 auto;
+      padding-right: 0;
     }
 
-    .hero h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(3rem, 8.5vw, 6.5rem);
-      line-height: 0.95;
-      letter-spacing: -0.02em;
-      margin: 20px 0 28px;
+    .franja {
+      position: absolute;
+      left: clamp(8px, 2vw, 28px);
+      top: 40%;
+      width: clamp(10px, 1.4vw, 20px);
+      height: 60%;
+      background: var(--carmin);
     }
-    .hero h1 em { display: block; font-style: italic; color: var(--oro); }
 
-    .hero .entrada { margin-bottom: 36px; }
-
+    .bloque {
+      position: relative;
+      background: var(--mostaza);
+      margin-left: clamp(24px, 3.4vw, 48px);
+      padding: clamp(56px, 9vw, 132px) clamp(20px, 4vw, 56px) clamp(48px, 7vw, 96px);
+      grid-column: 1 / 2;
+      grid-row: 1;
+      z-index: 1;
+    }
+    .bloque h1 { max-width: 8ch; font-size: clamp(3rem, 6.4vw, 6.4rem); }
+    .bloque p { max-width: 34ch; margin: 28px 0 34px; font-size: 1.125rem; }
     .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 48px;
-      padding: 0 24px;
-      font-size: 0.9375rem;
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 999px;
-      border: 1px solid var(--tinta);
-      background: var(--tinta);
-      color: var(--papel);
-      transition: transform 160ms var(--ease-out), background-color 160ms ease, color 160ms ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn--linea { background: transparent; color: var(--tinta); }
-
-    @media (hover: hover) {
-      .btn:hover { background: #000; }
-      .btn--linea:hover { background: var(--tinta); color: var(--papel); }
-    }
-
-    .hero-obra { position: relative; justify-self: center; width: 100%; max-width: 560px; }
-
-    .hero-obra::before {
-      content: '';
-      position: absolute;
-      inset: -18% -20% auto;
-      height: 80%;
-      background: radial-gradient(ellipse at 50% 0%, rgba(255, 246, 220, 0.95), transparent 65%);
-      pointer-events: none;
-    }
-
-    .placa {
+    .portada-obra {
+      grid-column: 2 / 3;
+      grid-row: 1;
+      margin: clamp(-8px, 0vw, 0px) 0 0 clamp(-160px, -9vw, -40px);
+      align-self: start;
       position: relative;
-      margin: 28px auto 0;
-      width: max-content;
-      max-width: 100%;
-      background: var(--papel);
-      padding: 12px 18px;
-      font-size: 0.8125rem;
-      line-height: 1.5;
-      color: var(--tinta-suave);
-      box-shadow: 0 1px 2px rgba(29, 26, 22, 0.12);
+      z-index: 2;
     }
-    .placa strong {
-      display: block;
-      font-family: var(--serif);
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--tinta);
+    .portada-obra button { display: block; width: 100%; text-align: left; }
+    .portada-obra img { width: 100%; aspect-ratio: 4 / 4.2; object-fit: cover; object-position: 58% 50%; }
+    .portada-obra figcaption { margin-top: 10px; font-size: 0.875rem; color: var(--tinta-2); }
+
+    .bajo-bloque {
+      grid-column: 1 / 3; grid-row: 2;
+      height: clamp(40px, 6vw, 80px);
+      background: var(--trigo-2);
+      margin-left: clamp(24px, 3.4vw, 48px);
+      width: 52%;
     }
 
-    /* ---------- Marco (passe-partout) ---------- */
-    .marco {
-      position: relative;
-      background: var(--papel);
-      padding: clamp(10px, 1.8vw, 20px);
-      box-shadow:
-        0 0 0 1px rgba(29, 26, 22, 0.06),
-        0 2px 4px rgba(29, 26, 22, 0.06),
-        0 24px 40px -22px rgba(40, 28, 14, 0.55);
+    @media (prefers-reduced-motion: no-preference) {
+      .bloque { animation: barrido 900ms var(--ease) both; }
+      .bloque > * { animation: entrar 700ms var(--ease) both; animation-delay: 420ms; }
+      .portada-obra { animation: deslizar 1000ms var(--ease) both; animation-delay: 220ms; }
+      .franja { animation: crecer 800ms var(--ease) both; animation-delay: 650ms; transform-origin: top; }
     }
-    .marco img {
-      width: 100%;
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
-      outline: 1px solid rgba(0, 0, 0, 0.08);
-      outline-offset: -1px;
-    }
-    .marco--oscuro {
-      background: #0b0a0c;
-      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 60px -20px rgba(0, 0, 0, 0.8);
-    }
+    @keyframes barrido { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+    @keyframes entrar { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes deslizar { from { opacity: 0; transform: translateX(48px); } to { opacity: 1; transform: none; } }
+    @keyframes crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
-    /* ---------- Texto curatorial ---------- */
-    .curatorial { border-top: 1px solid var(--linea); }
-
-    .curatorial-grid {
+    /* ---------- Presentación ---------- */
+    .presentacion { padding: clamp(72px, 10vw, 140px) 0; }
+    .presentacion .caja {
       display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: clamp(40px, 7vw, 112px);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 6vw, 96px);
       align-items: start;
     }
+    .presentacion .t-grande + .t-grande { margin-top: 1em; }
+    .presentacion .t-grande { max-width: 34ch; }
 
-    .curatorial-texto p {
-      font-family: var(--serif);
-      font-size: clamp(1.25rem, 2.2vw, 1.6rem);
-      line-height: 1.45;
-      margin-bottom: 1.1em;
-      text-wrap: pretty;
-    }
-    .curatorial-texto p:first-child::first-letter {
-      float: left;
-      font-size: 4.4em;
-      line-height: 0.82;
-      padding: 0.06em 0.1em 0 0;
-      color: var(--oro);
-    }
-
-    .cifras {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--linea);
-      margin-top: 40px;
-    }
-    .cifra { padding: 24px 16px 0 0; }
-    .cifra b {
-      display: block;
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(2.4rem, 5vw, 3.4rem);
-      line-height: 1;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    .cifra span { font-size: 0.875rem; color: var(--tinta-suave); }
-
-    /* ---------- Salas / Muro de obras ---------- */
-    .salas { background: var(--muro-2); }
-
-    .filtros {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: clamp(32px, 5vw, 56px);
-    }
-    .filtro {
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 999px;
-      border: 1px solid var(--linea);
-      background: transparent;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--tinta-suave);
-      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
-    }
-    .filtro[aria-pressed="true"] {
-      background: var(--tinta);
-      border-color: var(--tinta);
-      color: var(--papel);
-    }
-    @media (hover: hover) {
-      .filtro:not([aria-pressed="true"]):hover { border-color: var(--tinta); color: var(--tinta); }
-    }
-
-    .descripcion-sala {
-      min-height: 3.4em;
-      margin: -24px 0 40px;
-      max-width: 62ch;
-      color: var(--tinta-suave);
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 1.2rem;
-    }
-
-    .muro {
-      columns: 3 280px;
-      column-gap: clamp(24px, 4vw, 56px);
-    }
-
-    .obra {
-      break-inside: avoid;
-      margin-bottom: clamp(40px, 6vw, 72px);
-    }
-    .obra[hidden] { display: none; }
-
-    .obra-boton {
-      display: block;
-      width: 100%;
-      border: 0;
-      background: none;
-      text-align: left;
-    }
-
-    .obra .marco { transition: transform 300ms var(--ease-out), box-shadow 300ms var(--ease-out); }
-
-    @media (hover: hover) {
-      .obra-boton:hover .marco {
-        transform: translateY(-4px);
-        box-shadow:
-          0 0 0 1px rgba(29, 26, 22, 0.06),
-          0 4px 8px rgba(29, 26, 22, 0.06),
-          0 36px 50px -24px rgba(40, 28, 14, 0.6);
-      }
-    }
-
-    .cedula {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 2px 14px;
-      margin-top: 18px;
-      font-size: 0.8125rem;
-      color: var(--tinta-suave);
-    }
-    .cedula .num {
-      grid-row: span 3;
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      color: var(--oro);
-      font-variant-numeric: lining-nums tabular-nums;
-      padding-top: 2px;
-    }
-    .cedula .nombre {
-      font-family: var(--serif);
-      font-size: 1.3rem;
-      font-weight: 600;
-      line-height: 1.2;
-      color: var(--tinta);
-    }
-
-    /* ---------- Obra destacada ---------- */
-    .destacada {
-      background: var(--noche);
-      color: var(--marfil);
+    /* ---------- Separadores con pintura ---------- */
+    .portal {
       position: relative;
+      isolation: isolate;
+      min-height: clamp(340px, 46vw, 560px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--blanco);
       overflow: hidden;
     }
-    .destacada::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 50% at 70% 40%, rgba(70, 110, 190, 0.22), transparent 70%);
-      pointer-events: none;
+    .portal img {
+      position: absolute; inset: 0; z-index: -2;
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.04);
     }
-    .destacada .rotulo { color: var(--oro-claro); }
-    .destacada .titulo em { color: var(--oro-claro); }
-    .destacada .entrada { color: rgba(238, 231, 218, 0.72); }
+    .portal::after {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .portal-texto { padding: 64px var(--borde); max-width: 760px; }
+    .portal-texto p { margin: 16px auto 30px; max-width: 46ch; font-size: 1.125rem; }
 
-    .destacada-grid {
-      position: relative;
+    /* ---------- Salas ---------- */
+    .sala {
+      padding: clamp(48px, 7vw, 96px) 0 clamp(72px, 10vw, 136px);
+      border-top: clamp(10px, 1.2vw, 16px) solid var(--color-sala);
+    }
+
+    .obras {
+      display: flex;
+      gap: clamp(28px, 4vw, 56px) clamp(16px, 2.4vw, 32px);
+      align-items: flex-start;
+    }
+    .obra { flex: var(--prop) 1 0%; min-width: 0; }
+
+    .obra button { display: block; width: 100%; text-align: left; }
+    .obra img { width: 100%; transition: opacity 200ms ease; }
+    @media (hover: hover) { .obra button:hover img { opacity: 0.88; } }
+
+    .cedula { margin-top: 14px; }
+    .cedula b { display: block; font-weight: 700; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.01em; }
+    .cedula span { display: block; font-size: 0.9375rem; color: var(--tinta-2); margin-top: 4px; }
+
+    /* ---------- Obra destacada ---------- */
+    .destacada { background: var(--ultramar); color: var(--blanco); padding: clamp(72px, 10vw, 136px) 0; }
+    .destacada .caja {
       display: grid;
-      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-      gap: clamp(40px, 7vw, 96px);
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(32px, 6vw, 88px);
       align-items: center;
     }
-
-    .destacada-notas { list-style: none; margin-top: 32px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
-    .destacada-notas li {
-      display: grid;
-      grid-template-columns: 6.5rem 1fr;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      font-size: 0.9375rem;
-    }
-    .destacada-notas b {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      font-weight: 600;
-      color: var(--oro-claro);
-      padding-top: 3px;
-    }
+    .destacada p { max-width: 40ch; margin-top: 24px; color: rgba(255, 253, 244, 0.86); }
+    .destacada dl { margin-top: 32px; display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; font-size: 0.9375rem; }
+    .destacada dt { font-weight: 700; }
+    .destacada dd { color: rgba(255, 253, 244, 0.86); }
 
     .lupa-zona { position: relative; touch-action: none; cursor: zoom-in; }
     .lupa {
-      position: absolute;
-      width: 180px;
-      height: 180px;
-      border-radius: 50%;
-      pointer-events: none;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-      background-repeat: no-repeat;
-      opacity: 0;
-      transform: translate(-50%, -50%) scale(0.85);
-      transition: opacity 160ms ease, transform 200ms var(--ease-out);
+      position: absolute; width: 190px; height: 190px; border-radius: 50%;
+      pointer-events: none; background-repeat: no-repeat;
+      border: 3px solid var(--blanco);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      opacity: 0; transform: translate(-50%, -50%) scale(0.9);
+      transition: opacity 140ms ease, transform 180ms var(--ease);
     }
     .lupa.activa { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-    .lupa-ayuda { margin-top: 14px; font-size: 0.8125rem; color: rgba(238, 231, 218, 0.6); }
+    .lupa-ayuda { margin-top: 12px; font-size: 0.875rem; color: rgba(255, 253, 244, 0.72); }
 
     /* ---------- Maestros ---------- */
-    .maestros-lista { list-style: none; border-top: 1px solid var(--linea); }
+    .maestros { padding: clamp(72px, 10vw, 136px) 0; }
+    .maestros-intro { max-width: 46ch; margin: 20px 0 clamp(40px, 6vw, 72px); color: var(--tinta-2); }
 
     .maestro {
       display: grid;
-      grid-template-columns: 3rem minmax(0, 1.1fr) minmax(0, 1.4fr) 13rem;
-      gap: clamp(16px, 3vw, 40px);
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+      gap: clamp(16px, 3vw, 48px);
       align-items: center;
-      padding: clamp(20px, 3vw, 32px) 0;
-      border-bottom: 1px solid var(--linea);
+      padding: 28px 0;
+      border-top: 2px solid var(--tinta);
     }
-    .maestro .num { font-family: var(--serif); color: var(--oro); font-size: 1.1rem; font-variant-numeric: lining-nums; }
-    .maestro h3 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      line-height: 1.1;
-    }
-    .maestro h3 small {
-      display: block;
-      font-family: var(--sans);
-      font-size: 0.8125rem;
-      color: var(--tinta-suave);
-      letter-spacing: 0.02em;
-      margin-top: 6px;
-    }
-    .maestro p { color: var(--tinta-suave); font-size: 0.9375rem; text-wrap: pretty; }
+    .maestro:last-child { border-bottom: 2px solid var(--tinta); }
+    .maestro h3 { font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1; letter-spacing: -0.025em; }
+    .maestro h3 small { display: block; font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; margin-top: 8px; color: var(--tinta-2); }
+    .maestro p { color: var(--tinta-2); max-width: 48ch; }
 
     .miniaturas { display: flex; gap: 8px; justify-content: flex-end; }
-    .miniatura {
-      width: 64px;
-      height: 64px;
-      padding: 4px;
-      border: 0;
-      background: var(--papel);
-      box-shadow: 0 0 0 1px var(--linea), 0 8px 16px -10px rgba(40, 28, 14, 0.5);
-      transition: transform 160ms var(--ease-out);
-    }
+    .miniatura { width: 72px; height: 72px; }
     .miniatura img { width: 100%; height: 100%; object-fit: cover; }
-    .miniatura:active { transform: scale(0.95); }
-    @media (hover: hover) { .miniatura:hover { transform: translateY(-2px); } }
+    @media (hover: hover) { .miniatura:hover { outline: 3px solid var(--tinta); outline-offset: 2px; } }
 
     /* ---------- Consultorio y caballete ---------- */
-    .dualidad { background: var(--papel); }
-
-    .dualidad-tabla {
+    .dos-oficios { background: var(--carmin); color: var(--blanco); padding: clamp(72px, 10vw, 136px) 0; }
+    .pares { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 0; }
+    .par {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      border-top: 1px solid var(--linea);
+      gap: clamp(20px, 5vw, 80px);
+      padding: 28px 0;
+      border-top: 2px solid rgba(255, 253, 244, 0.35);
     }
-    .dualidad-cab {
-      padding: 20px 0;
-      border-bottom: 1px solid var(--linea);
-    }
-    .dualidad-tabla > div:nth-child(even) { padding-left: clamp(16px, 4vw, 48px); border-left: 1px solid var(--linea); }
-
-    .dualidad-tabla > div {
-      padding-top: 24px;
-      padding-bottom: 24px;
-      padding-right: clamp(8px, 2vw, 24px);
-      border-bottom: 1px solid var(--linea);
-    }
-    .dualidad-tabla h3 {
-      font-family: var(--serif);
-      font-weight: 600;
-      font-size: 1.5rem;
-      margin-bottom: 6px;
-    }
-    .dualidad-tabla p { color: var(--tinta-suave); font-size: 0.9375rem; }
+    .par h3 { font-weight: 700; font-size: clamp(1.5rem, 2.6vw, 2rem); letter-spacing: -0.02em; line-height: 1.05; }
+    .par p { margin-top: 8px; color: rgba(255, 253, 244, 0.86); max-width: 42ch; }
+    .par-encabezado { font-weight: 600; padding-bottom: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 80px); }
 
     .cita {
-      margin-top: clamp(48px, 7vw, 88px);
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: clamp(1.6rem, 3.6vw, 2.6rem);
-      line-height: 1.25;
-      max-width: 28ch;
+      margin-top: clamp(56px, 8vw, 104px);
+      font-weight: 600;
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      max-width: 22ch;
       text-wrap: balance;
     }
-    .cita footer {
-      margin-top: 16px;
-      font-family: var(--sans);
-      font-style: normal;
-      font-size: 0.875rem;
-      color: var(--tinta-suave);
-    }
+    .cita footer { margin-top: 18px; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
 
     /* ---------- Proceso ---------- */
+    .proceso { padding: clamp(72px, 10vw, 136px) 0; }
     .pasos {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: clamp(16px, 3vw, 32px);
+      gap: clamp(20px, 3vw, 40px);
+      margin-top: clamp(40px, 6vw, 72px);
       counter-reset: paso;
     }
-    .paso {
-      counter-increment: paso;
-      border-top: 2px solid var(--tinta);
-      padding-top: 20px;
-    }
+    .paso { counter-increment: paso; }
     .paso::before {
-      content: counter(paso, upper-roman) '.';
+      content: counter(paso);
       display: block;
-      font-family: var(--serif);
-      font-size: 1.1rem;
-      color: var(--oro);
-      margin-bottom: 18px;
+      font-weight: 700;
+      font-size: clamp(3.6rem, 6vw, 5.2rem);
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: var(--mostaza);
+      margin-bottom: 16px;
     }
-    .paso h3 { font-family: var(--serif); font-weight: 600; font-size: 1.6rem; line-height: 1.15; margin-bottom: 10px; }
-    .paso p { color: var(--tinta-suave); font-size: 0.9375rem; }
+    .paso h3 { font-weight: 700; font-size: 1.35rem; line-height: 1.1; margin-bottom: 8px; }
+    .paso p { color: var(--tinta-2); }
 
-    /* ---------- Encargos / contacto ---------- */
-    .encargos { border-top: 1px solid var(--linea); }
-
-    .encargos-grid {
+    /* ---------- Encargos ---------- */
+    .encargos { padding: 0 0 clamp(72px, 10vw, 136px); }
+    .encargos-bloque {
+      background: var(--mostaza);
+      padding: clamp(40px, 7vw, 96px) clamp(20px, 5vw, 72px);
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(40px, 7vw, 96px);
-      align-items: start;
+      gap: clamp(32px, 6vw, 88px);
     }
+    .encargos-bloque:has(.formulario[hidden]) { grid-template-columns: minmax(0, 1fr); }
+    .encargos-bloque:has(.formulario[hidden]) .t-titulo { font-size: clamp(2.8rem, 7vw, 6rem); }
+    .encargos-bloque p { margin-top: 20px; max-width: 40ch; }
+    .encargos-bloque ul { margin-top: 24px; padding-left: 1.1em; }
+    .encargos-bloque li { margin-top: 6px; }
 
-    .formulario { display: grid; gap: 18px; }
+    .formulario { display: grid; gap: 16px; align-content: start; }
     .formulario[hidden] { display: none; }
     .campo { display: grid; gap: 6px; }
-    .campo label { font-size: 0.8125rem; font-weight: 600; color: var(--tinta-suave); }
-    .campo input,
-    .campo select,
-    .campo textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 1rem;
-      color: var(--tinta);
-      background: var(--papel);
-      border: 1px solid var(--linea);
-      border-radius: 4px;
-      padding: 12px 14px;
-      min-height: 48px;
-      transition: border-color 160ms ease, box-shadow 160ms ease;
+    .campo label { font-weight: 600; font-size: 0.9375rem; }
+    .campo input, .campo select, .campo textarea {
+      width: 100%; font: inherit; font-size: 1rem;
+      background: var(--blanco); color: var(--tinta);
+      border: 2px solid var(--tinta); border-radius: 0;
+      padding: 12px 14px; min-height: 52px;
     }
-    .campo textarea { resize: vertical; min-height: 140px; }
-    .campo input:focus,
-    .campo select:focus,
-    .campo textarea:focus {
-      outline: none;
-      border-color: var(--oro);
-      box-shadow: 0 0 0 3px rgba(138, 92, 20, 0.15);
-    }
-
-    .lista-encargos { list-style: none; margin-top: 32px; display: grid; gap: 14px; }
-    .lista-encargos li { display: flex; gap: 12px; color: var(--tinta-suave); }
-    .lista-encargos li::before { content: '—'; color: var(--oro); }
+    .campo textarea { min-height: 140px; resize: vertical; }
+    .campo input:focus, .campo select:focus, .campo textarea:focus { outline: 3px solid var(--ultramar); outline-offset: 0; }
 
     /* ---------- Pie ---------- */
-    .pie {
-      background: var(--noche);
-      color: rgba(238, 231, 218, 0.7);
-      padding: 56px 0 40px;
-      font-size: 0.875rem;
-    }
-    .pie .envoltura {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .pie .marca { color: var(--marfil); }
-    .pie a { text-decoration-color: rgba(238, 231, 218, 0.35); text-underline-offset: 3px; }
+    .pie { background: var(--tinta); color: var(--trigo); padding: 56px 0; font-size: 0.9375rem; }
+    .pie .caja { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end; }
+    .pie strong { display: block; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 10px; }
+    .pie a { text-underline-offset: 3px; }
 
-    /* ---------- Visor (lightbox) ---------- */
+    /* ---------- Visor ---------- */
     .visor {
-      border: 0;
-      padding: 0;
-      max-width: none;
-      max-height: none;
-      width: 100%;
-      height: 100%;
-      background: #0e0c0e;
-      color: var(--marfil);
+      border: 0; padding: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+      background: #000; color: var(--blanco);
     }
-    .visor::backdrop { background: rgba(14, 12, 14, 0.6); }
+    .visor::backdrop { background: #000; }
     .visor[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
-    .visor[open] .visor-lienzo img { animation: aparecer 240ms var(--ease-out); }
-
-    .visor-barra {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 12px var(--gutter);
-    }
-    .visor-contador { font-size: 0.8125rem; letter-spacing: 0.14em; font-variant-numeric: tabular-nums; color: rgba(238, 231, 218, 0.65); }
-
-    .visor-lienzo {
-      display: grid;
-      grid-template-columns: 56px minmax(0, 1fr) 56px;
-      align-items: center;
-      gap: 8px;
-      padding: 0 var(--gutter);
-      min-height: 0;
-    }
-    .visor-lienzo figure { height: 100%; min-height: 0; display: grid; place-items: center; }
-    .visor-lienzo img {
-      max-width: 100%;
-      max-height: calc(100vh - 220px);
-      max-height: calc(100dvh - 220px);
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
-    }
-
-    .visor-cedula {
-      text-align: center;
-      padding: 18px var(--gutter) 24px;
-      min-height: 110px;
-    }
-    .visor-cedula h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 3vw, 2rem); }
-    .visor-cedula p { font-size: 0.875rem; color: rgba(238, 231, 218, 0.65); }
-
-    .icono-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 160ms ease, transform 160ms var(--ease-out);
-    }
-    .icono-btn svg { width: 20px; height: 20px; }
-    .icono-btn:active { transform: scale(0.94); }
-    @media (hover: hover) { .icono-btn:hover { background: rgba(255, 255, 255, 0.08); } }
-
-    .btn-recorrido {
-      min-height: 44px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: transparent;
-      font-size: 0.8125rem;
-      font-weight: 600;
-    }
-    .btn-recorrido[aria-pressed="true"] { background: var(--marfil); color: var(--noche); }
-
-    .visor-grupo { display: flex; gap: 8px; align-items: center; }
-
-    @keyframes aparecer {
-      from { opacity: 0; transform: scale(0.98); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    /* ---------- Aparición al desplazar ---------- */
-    .js .revelar {
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
-    }
-    .js .revelar.visible { opacity: 1; transform: none; }
+    .visor-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px var(--borde); }
+    .visor-contador { font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+    .visor-grupo { display: flex; gap: 8px; }
+    .visor-lienzo { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: 8px; padding: 0 var(--borde); min-height: 0; }
+    .visor-lienzo figure { display: grid; place-items: center; height: 100%; min-height: 0; }
+    .visor-lienzo img { max-width: 100%; max-height: calc(100vh - 210px); max-height: calc(100dvh - 210px); width: auto; height: auto; object-fit: contain; }
+    .visor-cedula { text-align: center; padding: 16px var(--borde) 24px; min-height: 104px; }
+    .visor-cedula h2 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.02em; }
+    .visor-cedula p { font-size: 0.9375rem; color: rgba(255, 253, 244, 0.72); margin-top: 4px; }
+    .ico { width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid rgba(255, 253, 244, 0.4); }
+    .ico svg { width: 22px; height: 22px; }
+    @media (hover: hover) { .ico:hover { border-color: var(--blanco); } }
+    .btn-auto { min-height: 52px; padding: 0 18px; border: 2px solid rgba(255, 253, 244, 0.4); font-weight: 600; font-size: 0.9375rem; }
+    .btn-auto[aria-pressed="true"] { background: var(--blanco); color: #000; border-color: var(--blanco); }
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .js .revelar { opacity: 1; transform: none; transition: none; }
-      .visor[open] .visor-lienzo img { animation: none; }
-      .obra .marco, .lupa, .btn, .miniatura { transition: none; }
+      .lupa, .obra img, .btn { transition: none; }
     }
 
     /* ---------- Adaptable ---------- */
-    @media (max-width: 960px) {
-      .maestro { grid-template-columns: 2.5rem minmax(0, 1fr); }
-      .maestro p, .maestro .miniaturas { grid-column: 2; }
-      .miniaturas { justify-content: flex-start; }
-      .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
+    @media (max-width: 1000px) {
+      .maestro { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .maestro .miniaturas { grid-column: 1 / -1; justify-content: flex-start; }
+      .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
     }
 
     @media (max-width: 820px) {
       .btn-menu { display: inline-flex; }
-      .nav-enlaces {
-        position: fixed;
-        inset: 64px 0 auto 0;
-        z-index: var(--z-menu);
-        flex-direction: column;
-        gap: 0;
-        padding: 8px var(--gutter) 24px;
-        background: var(--muro);
-        border-bottom: 1px solid var(--linea);
-        box-shadow: 0 20px 30px -20px rgba(0, 0, 0, 0.25);
+      .nav {
+        position: fixed; top: 84px; left: 0; right: 0;
+        flex-direction: column; align-items: stretch; gap: 0;
+        padding: 8px var(--borde) 24px;
+        background: var(--trigo);
+        border-bottom: 2px solid var(--tinta);
         display: none;
       }
-      .nav-enlaces.abierto { display: flex; }
-      .nav-enlaces a { display: block; padding: 14px 0; font-size: 1.05rem; border-bottom: 1px solid var(--linea); }
+      .nav.abierto { display: flex; }
+      .nav a { display: block; padding: 16px 0; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid rgba(0, 0, 0, 0.15); }
 
-      .hero .envoltura,
-      .curatorial-grid,
-      .destacada-grid,
-      .encargos-grid { grid-template-columns: minmax(0, 1fr); }
+      .portada-escena { grid-template-columns: minmax(0, 1fr); }
+      .bloque { grid-column: 1; margin-right: var(--borde); margin-left: calc(var(--borde) + 12px); }
+      .portada-obra { grid-column: 1; grid-row: 2; margin: -32px var(--borde) 0 calc(var(--borde) + 48px); }
+      .bajo-bloque { display: none; }
+      .franja { top: 30%; height: 50%; }
 
-      .hero-obra { max-width: 440px; }
+      .presentacion .caja,
+      .destacada .caja,
+      .encargos-bloque { grid-template-columns: minmax(0, 1fr); }
+      .maestro { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 560px) {
+      .obras { flex-direction: column; }
+      .obra { flex: none; width: 100%; }
       .pasos { grid-template-columns: minmax(0, 1fr); }
-      .dualidad-tabla { grid-template-columns: minmax(0, 1fr); }
-      .dualidad-cab { display: none; }
-      .dualidad-tabla > div:nth-child(even) { padding-left: 0; border-left: 0; }
-      .dualidad-tabla > div::before {
-        display: block;
-        font-size: 0.6875rem;
-        font-weight: 600;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--oro);
-        margin-bottom: 6px;
-      }
-      .dualidad-tabla > div:nth-child(odd):not(.dualidad-cab)::before { content: 'En el consultorio'; }
-      .dualidad-tabla > div:nth-child(even):not(.dualidad-cab)::before { content: 'Frente al caballete'; }
+      .par, .par-encabezado { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .par-encabezado { display: none; }
+      .par > div:first-child::before { content: 'En el consultorio'; display: block; font-size: 0.875rem; margin-bottom: 4px; opacity: 0.8; }
+      .par > div:last-child::before { content: 'Frente al caballete'; display: block; font-size: 0.875rem; margin-bottom: 4px; opacity: 0.8; }
       .visor-lienzo { grid-template-columns: minmax(0, 1fr); }
-      .visor-lienzo .icono-btn { display: none; }
-      .cifra b { font-size: 2.1rem; }
+      .visor-lienzo .ico { display: none; }
       .lupa { width: 130px; height: 130px; }
-      .destacada-notas li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+      .sello { min-width: 104px; font-size: 0.95rem; }
     }
   </style>
 </head>
 <body>
   <a class="saltar" href="#principal">Saltar al contenido</a>
 
-  <nav class="nav" aria-label="Principal">
-    <div class="envoltura">
-      <a class="marca" href="#inicio">Leticia <span>Vázquez Reyes</span></a>
-      <button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
-      </button>
-      <ul class="nav-enlaces" id="menu">
-        <li><a href="#curatorial">La artista</a></li>
-        <li><a href="#salas">Salas</a></li>
-        <li><a href="#destacada">Obra destacada</a></li>
+  <header class="cabecera">
+    <button class="btn-menu" id="btnMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+    </button>
+    <nav aria-label="Principal">
+      <ul class="nav" id="menu">
+        <li><a href="#coleccion">Colección</a></li>
+        <li><a href="#destacada">Luna de conejo</a></li>
         <li><a href="#maestros">Maestros</a></li>
-        <li><a href="#proceso">Proceso</a></li>
+        <li><a href="#proceso">El taller</a></li>
         <li><a href="#encargos">Encargos</a></li>
       </ul>
-    </div>
-  </nav>
+    </nav>
+    <a class="sello" href="#inicio" aria-label="Leticia Vázquez Reyes, inicio">
+      <span>Leticia</span><span>Vázquez</span><span>Reyes</span>
+      <small>Puebla</small>
+    </a>
+  </header>
 
   <main id="principal">
 
-    <!-- Entrada -->
-    <header class="hero" id="inicio">
-      <div class="envoltura">
-        <div>
-          <p class="rotulo revelar">Galería virtual · Óleo sobre lienzo</p>
-          <h1 class="revelar">Luz, tierra
-            <em>y silencio</em></h1>
-          <p class="entrada revelar">La obra pictórica de la Dra. Leticia Vázquez Reyes: médica de profesión y pintora por vocación. Un recorrido en tres salas por el trabajo del campo, el claroscuro de los grandes maestros y las raíces que nos nombran.</p>
-          <div class="acciones revelar">
-            <a class="btn" href="#salas">Entrar a las salas</a>
-            <button class="btn btn--linea" type="button" id="btnRecorridoHero">Iniciar recorrido guiado</button>
+    <section class="portada" id="inicio" aria-labelledby="t-inicio">
+      <div class="portada-escena">
+        <span class="franja" aria-hidden="true"></span>
+        <div class="bloque">
+          <h1 class="t-gigante" id="t-inicio">Descubre la obra de Leticia</h1>
+          <p>Médica en Puebla y pintora al óleo. Ocho obras en tres salas: el trabajo del campo, el claroscuro de los grandes maestros y lo nuestro.</p>
+          <div class="acciones">
+            <a class="btn" href="#coleccion">Ver la colección</a>
+            <a class="btn btn--borde" href="#encargos">Encargar una obra</a>
           </div>
         </div>
-
-        <figure class="hero-obra revelar">
-          <div class="marco">
-            <img src="imagenes/2.jpeg" width="1198" height="940" alt="Pareja de campesinos de pie en un campo al atardecer, con la cabeza inclinada en oración; al fondo, el campanario de una iglesia." fetchpriority="high">
-          </div>
-          <figcaption class="placa">
-            <strong>El Ángelus</strong>
-            Óleo sobre lienzo · Versión libre según Jean‑François Millet
-          </figcaption>
+        <figure class="portada-obra">
+          <button type="button" data-abrir="4" aria-label="Ver Las espigadoras en grande">
+            <img src="imagenes/4.jpeg" width="1280" height="960" fetchpriority="high" alt="Tres mujeres inclinadas recogen espigas en un campo de trigo dorado; al fondo, almiares y una carreta.">
+          </button>
+          <figcaption>Las espigadoras, versión libre según Jean‑François Millet</figcaption>
         </figure>
+        <span class="bajo-bloque" aria-hidden="true"></span>
       </div>
-    </header>
+    </section>
 
-    <!-- Texto curatorial -->
-    <section class="seccion curatorial" id="curatorial" aria-labelledby="t-curatorial">
-      <div class="envoltura curatorial-grid">
-        <div class="cabecera-seccion revelar">
-          <p class="rotulo">Texto de sala</p>
-          <h2 class="titulo" id="t-curatorial">La mirada que <em>sana</em> y crea</h2>
-        </div>
-        <div class="revelar">
-          <div class="curatorial-texto">
-            <p>En la consulta, Leticia mira a los ojos, escucha el cuerpo y busca el origen oculto de un malestar. Frente al lienzo hace lo mismo: observa hasta que la escena deja de ser solo forma y revela su peso, su historia y su emoción.</p>
-            <p>Desde hace más de siete años, en las pausas que le regalan su profesión y su familia, conversa con los maestros que admira. Copiar, para ella, es una forma de estudiar: entender cómo cae la luz sobre una espalda cansada, cómo un rojo se enciende desde la sombra.</p>
-          </div>
-          <div class="cifras" role="list">
-            <div class="cifra" role="listitem"><b>7+</b><span>años pintando</span></div>
-            <div class="cifra" role="listitem"><b>≈12</b><span>obras realizadas</span></div>
-            <div class="cifra" role="listitem"><b>8</b><span>obras en sala</span></div>
-          </div>
+    <section class="presentacion" aria-labelledby="t-presentacion">
+      <div class="caja">
+        <h2 class="t-titulo" id="t-presentacion">Mirar despacio, en la consulta y en el lienzo</h2>
+        <div>
+          <p class="t-grande">Leticia Vázquez Reyes es médica general. En la consulta mira a los ojos, escucha el cuerpo y busca el origen de un malestar. Frente al lienzo hace lo mismo: observa hasta entender de dónde viene la luz.</p>
+          <p class="t-grande">Pinta desde hace más de siete años, en las pausas que le dejan su profesión y su familia. Lleva unas doce obras; muchas son versiones de los maestros que admira, porque copiar a los grandes es su forma de estudiar.</p>
         </div>
       </div>
     </section>
 
-    <!-- Salas -->
-    <section class="seccion salas" id="salas" aria-labelledby="t-salas">
-      <div class="envoltura">
-        <div class="cabecera-seccion revelar">
-          <p class="rotulo">Colección</p>
-          <h2 class="titulo" id="t-salas">Tres salas, <em>ocho obras</em></h2>
-        </div>
-
-        <div class="filtros revelar" role="group" aria-label="Filtrar por sala">
-          <button class="filtro" type="button" data-sala="todas" aria-pressed="true">Todas</button>
-          <button class="filtro" type="button" data-sala="tierra" aria-pressed="false">Sala I · La tierra</button>
-          <button class="filtro" type="button" data-sala="claroscuro" aria-pressed="false">Sala II · Claroscuro</button>
-          <button class="filtro" type="button" data-sala="raices" aria-pressed="false">Sala III · Raíces y noche</button>
-        </div>
-        <p class="descripcion-sala" id="descripcionSala" aria-live="polite"></p>
-
-        <div class="muro" id="muro"></div>
-      </div>
-    </section>
-
-    <!-- Obra destacada -->
-    <section class="seccion destacada" id="destacada" aria-labelledby="t-destacada">
-      <div class="envoltura destacada-grid">
-        <div class="revelar">
-          <div class="cabecera-seccion">
-            <p class="rotulo">Obra destacada</p>
-            <h2 class="titulo" id="t-destacada">Luna <em>de conejo</em></h2>
-            <p class="entrada">Un árbol desnudo, retorcido como un sistema nervioso, se recorta contra una luna llena enorme. Dentro de ella, apenas sugerido, aparece el conejo que la tradición mesoamericana ve en la luna.</p>
-          </div>
-          <ul class="destacada-notas">
-            <li><b>Técnica</b><span>Óleo sobre lienzo</span></li>
-            <li><b>Paleta</b><span>Azules ultramar y de Prusia, blancos cálidos en el halo</span></li>
-            <li><b>Mira</b><span>Los círculos concéntricos del cielo y el rostro en la luna</span></li>
-          </ul>
-        </div>
-
-        <div class="revelar">
-          <div class="marco marco--oscuro">
-            <div class="lupa-zona" id="lupaZona">
-              <img src="imagenes/8.jpeg" width="1268" height="960" loading="lazy" alt="Árbol seco de ramas retorcidas frente a una gran luna llena con un conejo sugerido en su superficie, sobre un cielo nocturno de círculos azules y montañas al fondo.">
-              <div class="lupa" id="lupa" aria-hidden="true"></div>
-            </div>
-          </div>
-          <p class="lupa-ayuda">Pasa el cursor o arrastra el dedo sobre la obra para verla de cerca.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Maestros -->
-    <section class="seccion maestros" id="maestros" aria-labelledby="t-maestros">
-      <div class="envoltura">
-        <div class="cabecera-seccion revelar">
-          <p class="rotulo">Diálogo con los maestros</p>
-          <h2 class="titulo" id="t-maestros">Aprender <em>pintando</em> a quienes admiro</h2>
-          <p class="entrada">Durante siglos, los pintores se formaron copiando a los grandes. Estas son las voces con las que dialoga la obra.</p>
-        </div>
-
-        <ol class="maestros-lista">
-          <li class="maestro revelar">
-            <span class="num">01</span>
-            <h3>Jean‑François Millet<small>Francia · 1814–1875 · Realismo</small></h3>
-            <p>El pintor de los campesinos. Dio dignidad monumental al trabajo diario de la tierra: sembrar, espigar, detenerse a orar cuando suena la campana.</p>
-            <div class="miniaturas" data-obras="1,2,4"></div>
-          </li>
-          <li class="maestro revelar">
-            <span class="num">02</span>
-            <h3>Bartolomé Esteban Murillo<small>España · 1617–1682 · Barroco</small></h3>
-            <p>Llevó la ternura a la pintura de género: niños de la calle de Sevilla retratados con una luz cálida, sin juicio y con complicidad.</p>
-            <div class="miniaturas" data-obras="3"></div>
-          </li>
-          <li class="maestro revelar">
-            <span class="num">03</span>
-            <h3>Tiziano Vecellio<small>Venecia · c. 1488–1576 · Renacimiento</small></h3>
-            <p>Maestro del color veneciano y de la pincelada suelta. Su Cristo con la cruz a cuestas es una lección de dramatismo contenido.</p>
-            <div class="miniaturas" data-obras="5"></div>
-          </li>
-          <li class="maestro revelar">
-            <span class="num">04</span>
-            <h3>El tenebrismo<small>Europa · siglo XVII · Barroco</small></h3>
-            <p>Heredero de Caravaggio: figuras que emergen de la oscuridad total, iluminadas por una sola fuente, a veces una simple vela.</p>
-            <div class="miniaturas" data-obras="7"></div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Consultorio y caballete -->
-    <section class="seccion dualidad" id="dualidad" aria-labelledby="t-dualidad">
-      <div class="envoltura">
-        <div class="cabecera-seccion revelar">
-          <p class="rotulo">Dos oficios, una mirada</p>
-          <h2 class="titulo" id="t-dualidad">Del consultorio <em>al caballete</em></h2>
-        </div>
-
-        <div class="dualidad-tabla revelar">
-          <div class="dualidad-cab rotulo">En el consultorio</div>
-          <div class="dualidad-cab rotulo">Frente al caballete</div>
-
-          <div><h3>Observar</h3><p>Antes de diagnosticar, se mira con calma: el color de la piel, la postura, lo que el paciente no dice.</p></div>
-          <div><h3>Mirar</h3><p>Antes de pintar, se estudia la escena hasta entender de dónde viene la luz y hacia dónde va la sombra.</p></div>
-
-          <div><h3>Anatomía</h3><p>Conocer músculos, huesos y tendones es parte del oficio médico.</p></div>
-          <div><h3>Figura</h3><p>Ese mismo conocimiento sostiene una espalda encorvada o una mano que carga una cruz.</p></div>
-
-          <div><h3>Paciencia</h3><p>Sanar lleva tiempo; cada tratamiento se ajusta con cuidado.</p></div>
-          <div><h3>Veladuras</h3><p>El óleo también: capa sobre capa, esperando a que cada una seque.</p></div>
-        </div>
-
-        <blockquote class="cita revelar">
-          “Mis pinturas de alto contraste no solo muestran una imagen: intentan meter al espectador dentro de una emoción común.”
-          <footer>— Leticia Vázquez Reyes</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- Proceso -->
-    <section class="seccion proceso" id="proceso" aria-labelledby="t-proceso">
-      <div class="envoltura">
-        <div class="cabecera-seccion revelar">
-          <p class="rotulo">El taller</p>
-          <h2 class="titulo" id="t-proceso">Cómo nace <em>una obra</em></h2>
-        </div>
-        <ol class="pasos">
-          <li class="paso revelar"><h3>Estudio</h3><p>Se elige la escena y se analiza: composición, fuente de luz, gama de color.</p></li>
-          <li class="paso revelar"><h3>Dibujo e imprimatura</h3><p>Se encaja el dibujo sobre el lienzo y se cubre con un tono base que unifica la obra.</p></li>
-          <li class="paso revelar"><h3>Capas y veladuras</h3><p>Del oscuro al claro, el óleo se construye en capas finas que dan profundidad y brillo.</p></li>
-          <li class="paso revelar"><h3>Reposo y barniz</h3><p>La pintura descansa durante semanas antes del barniz final que la protege.</p></li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- Encargos -->
-    <section class="seccion encargos" id="encargos" aria-labelledby="t-encargos">
-      <div class="envoltura encargos-grid">
-        <div class="revelar">
-          <div class="cabecera-seccion">
-            <p class="rotulo">Encargos y adquisiciones</p>
-            <h2 class="titulo" id="t-encargos">Hablemos de <em>arte</em></h2>
-            <p class="entrada">Si alguna obra resuena contigo, o deseas una pieza pensada para tu espacio, será un gusto escucharte.</p>
-          </div>
-          <ul class="lista-encargos">
-            <li>Consultas sobre las obras de esta galería</li>
-            <li>Encargos de obra al óleo</li>
-            <li>Invitaciones a exposiciones y colaboraciones</li>
-          </ul>
-        </div>
-
-        <!-- Escribe el correo de contacto en data-correo para activar el formulario -->
-        <form class="formulario revelar" id="formulario" data-correo="" hidden>
-          <div class="campo">
-            <label for="f-nombre">Nombre</label>
-            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
-          </div>
-          <div class="campo">
-            <label for="f-correo">Correo electrónico</label>
-            <input id="f-correo" name="correo" type="email" autocomplete="email" inputmode="email" required>
-          </div>
-          <div class="campo">
-            <label for="f-motivo">Motivo</label>
-            <select id="f-motivo" name="motivo">
-              <option>Consulta sobre una obra</option>
-              <option>Encargo de obra</option>
-              <option>Exposición o colaboración</option>
-              <option>Otro</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label for="f-mensaje">Mensaje</label>
-            <textarea id="f-mensaje" name="mensaje" rows="5" required></textarea>
-          </div>
-          <button class="btn" type="submit">Enviar mensaje</button>
-        </form>
-      </div>
-    </section>
+    <div id="coleccion"></div>
   </main>
 
   <footer class="pie">
-    <div class="envoltura">
+    <div class="caja">
       <div>
-        <p class="marca">Leticia <span>Vázquez Reyes</span></p>
-        <p>© <span id="anio">2026</span> · Todas las obras pertenecen a su autora.</p>
+        <strong>Leticia Vázquez Reyes</strong>
+        <p>Obra al óleo. Puebla, México. © <span id="anio">2026</span></p>
       </div>
       <p>Sitio diseñado y programado por <a href="https://github.com/miguelhuerta-dev" rel="noopener">Miguel Ángel Huerta Vázquez</a></p>
     </div>
   </footer>
 
-  <!-- Visor de obra -->
+  <template id="t-resto">
+    <section class="destacada" id="destacada" aria-labelledby="t-destacada">
+      <div class="caja">
+        <div>
+          <h2 class="t-titulo" id="t-destacada">Luna de conejo</h2>
+          <p class="t-grande">Un árbol seco se retuerce frente a una luna enorme. Dentro de ella, apenas sugerido, está el conejo que la tradición mesoamericana ve en la luna llena.</p>
+          <dl>
+            <dt>Técnica</dt><dd>Óleo sobre lienzo</dd>
+            <dt>Paleta</dt><dd>Azul ultramar, azul de Prusia y blancos cálidos en el halo</dd>
+            <dt>Fíjate en</dt><dd>Los círculos del cielo y el rostro del conejo</dd>
+          </dl>
+        </div>
+        <div>
+          <div class="lupa-zona" id="lupaZona">
+            <img src="imagenes/8.jpeg" width="1268" height="960" loading="lazy" alt="Árbol seco de ramas retorcidas frente a una gran luna llena con un conejo sugerido, sobre un cielo nocturno de círculos azules y montañas al fondo.">
+            <div class="lupa" id="lupa" aria-hidden="true"></div>
+          </div>
+          <p class="lupa-ayuda">Pasa el cursor o el dedo sobre la pintura para verla de cerca.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="maestros" id="maestros" aria-labelledby="t-maestros">
+      <div class="caja">
+        <h2 class="t-titulo" id="t-maestros">Los maestros con los que aprende</h2>
+        <p class="maestros-intro t-grande">Durante siglos los pintores se formaron copiando a los grandes. Estas son las voces con las que dialoga su obra.</p>
+        <div class="maestros-lista">
+          <article class="maestro">
+            <h3>Jean‑François Millet<small>Francia, 1814–1875. Realismo</small></h3>
+            <p>Pintó el trabajo del campo con una dignidad casi sagrada: sembrar, espigar, detenerse a rezar cuando suena la campana.</p>
+            <div class="miniaturas" data-obras="1,2,4"></div>
+          </article>
+          <article class="maestro">
+            <h3>Bartolomé Esteban Murillo<small>España, 1617–1682. Barroco</small></h3>
+            <p>Retrató a los niños de la calle de Sevilla con luz cálida y sin juicio, con una ternura poco común en su época.</p>
+            <div class="miniaturas" data-obras="3"></div>
+          </article>
+          <article class="maestro">
+            <h3>Tiziano<small>Venecia, c. 1488–1576. Renacimiento</small></h3>
+            <p>Maestro del color veneciano y de la pincelada suelta. Su Cristo con la cruz a cuestas es dramático sin exagerar.</p>
+            <div class="miniaturas" data-obras="5"></div>
+          </article>
+          <article class="maestro">
+            <h3>El tenebrismo<small>Europa, siglo XVII. Barroco</small></h3>
+            <p>Herederos de Caravaggio: figuras que salen de la oscuridad total, iluminadas por una sola fuente, a veces una vela.</p>
+            <div class="miniaturas" data-obras="7"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="dos-oficios" aria-labelledby="t-oficios">
+      <div class="caja">
+        <h2 class="t-titulo" id="t-oficios">Del consultorio al caballete</h2>
+        <div class="pares">
+          <div class="par-encabezado"><span>En el consultorio</span><span>Frente al caballete</span></div>
+          <div class="par">
+            <div><h3>Observar</h3><p>Antes de diagnosticar se mira con calma: el color de la piel, la postura, lo que el paciente no dice.</p></div>
+            <div><h3>Mirar</h3><p>Antes de pintar se estudia la escena hasta entender de dónde viene la luz y hacia dónde va la sombra.</p></div>
+          </div>
+          <div class="par">
+            <div><h3>Anatomía</h3><p>Conocer músculos, huesos y tendones es parte del oficio médico.</p></div>
+            <div><h3>Figura</h3><p>Ese mismo conocimiento sostiene una espalda encorvada o una mano que carga una cruz.</p></div>
+          </div>
+          <div class="par">
+            <div><h3>Paciencia</h3><p>Sanar lleva tiempo, y cada tratamiento se ajusta con cuidado.</p></div>
+            <div><h3>Veladuras</h3><p>El óleo también: capa sobre capa, esperando a que cada una seque.</p></div>
+          </div>
+        </div>
+        <blockquote class="cita">
+          “Mis pinturas de alto contraste no solo muestran una imagen: intentan meter al espectador dentro de una emoción común.”
+          <footer>Leticia Vázquez Reyes</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="proceso" id="proceso" aria-labelledby="t-proceso">
+      <div class="caja">
+        <h2 class="t-titulo" id="t-proceso">Cómo nace una pintura</h2>
+        <ol class="pasos">
+          <li class="paso"><h3>Estudiar la escena</h3><p>Elegir la composición, la fuente de luz y la gama de color.</p></li>
+          <li class="paso"><h3>Dibujo e imprimatura</h3><p>Encajar el dibujo y cubrir el lienzo con un tono base que unifica la obra.</p></li>
+          <li class="paso"><h3>Capas y veladuras</h3><p>Construir del oscuro al claro con capas finas que dan profundidad y brillo.</p></li>
+          <li class="paso"><h3>Reposo y barniz</h3><p>Dejar secar la pintura varias semanas antes del barniz que la protege.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="encargos" id="encargos" aria-labelledby="t-encargos">
+      <div class="caja">
+        <div class="encargos-bloque">
+          <div>
+            <h2 class="t-titulo" id="t-encargos">Encarga una obra</h2>
+            <p class="t-grande">Si alguna pintura te habla, o quieres una pieza pensada para tu espacio, escríbele a Leticia.</p>
+            <ul>
+              <li>Preguntas sobre las obras de esta página</li>
+              <li>Encargos de pintura al óleo</li>
+              <li>Invitaciones a exposiciones</li>
+            </ul>
+          </div>
+          <!-- Escribe el correo de contacto en data-correo para mostrar el formulario -->
+          <form class="formulario" id="formulario" data-correo="" hidden>
+            <div class="campo"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" required></div>
+            <div class="campo"><label for="f-correo">Correo electrónico</label><input id="f-correo" name="correo" type="email" autocomplete="email" required></div>
+            <div class="campo">
+              <label for="f-motivo">Motivo</label>
+              <select id="f-motivo" name="motivo">
+                <option>Pregunta sobre una obra</option>
+                <option>Encargo de pintura</option>
+                <option>Exposición o colaboración</option>
+                <option>Otro</option>
+              </select>
+            </div>
+            <div class="campo"><label for="f-mensaje">Mensaje</label><textarea id="f-mensaje" name="mensaje" required></textarea></div>
+            <button class="btn" type="submit">Enviar mensaje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </template>
+
   <dialog class="visor" id="visor" aria-labelledby="visorTitulo">
     <div class="visor-barra">
       <span class="visor-contador" id="visorContador"></span>
       <div class="visor-grupo">
-        <button class="btn-recorrido" id="btnRecorrido" type="button" aria-pressed="false">Recorrido automático</button>
-        <button class="icono-btn" id="visorCerrar" type="button" aria-label="Cerrar visor">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        <button class="btn-auto" id="btnAuto" type="button" aria-pressed="false">Pasar solas</button>
+        <button class="ico" id="visorCerrar" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
     </div>
     <div class="visor-lienzo">
-      <button class="icono-btn" id="visorPrev" type="button" aria-label="Obra anterior">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <button class="ico" id="visorPrev" type="button" aria-label="Obra anterior">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </button>
       <figure><img id="visorImg" src="" alt=""></figure>
-      <button class="icono-btn" id="visorSig" type="button" aria-label="Obra siguiente">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      <button class="ico" id="visorSig" type="button" aria-label="Obra siguiente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
     <div class="visor-cedula" aria-live="polite">
@@ -1086,186 +677,155 @@
   </dialog>
 
   <script>
-    document.documentElement.classList.add('js');
-
     const OBRAS = [
-      { id: 1, src: 'imagenes/1.jpeg', w: 1280, h: 960, sala: 'tierra', titulo: 'Sembrando papas', referencia: 'Versión libre según Jean‑François Millet',
+      { id: 1, w: 1280, h: 960, sala: 'tierra', titulo: 'Sembrando papas', ref: 'Versión libre según Jean‑François Millet',
         alt: 'Un campesino abre la tierra con un azadón mientras una mujer con delantal deja caer semillas, bajo árboles de copa dorada.' },
-      { id: 2, src: 'imagenes/2.jpeg', w: 1198, h: 940, sala: 'tierra', titulo: 'El Ángelus', referencia: 'Versión libre según Jean‑François Millet',
+      { id: 2, w: 1198, h: 940, sala: 'tierra', titulo: 'El Ángelus', ref: 'Versión libre según Jean‑François Millet',
         alt: 'Pareja de campesinos de pie en un campo al atardecer, con la cabeza inclinada en oración; al fondo, el campanario de una iglesia.' },
-      { id: 4, src: 'imagenes/4.jpeg', w: 1280, h: 960, sala: 'tierra', titulo: 'Las espigadoras', referencia: 'Versión libre según Jean‑François Millet',
+      { id: 4, w: 1280, h: 960, sala: 'tierra', titulo: 'Las espigadoras', ref: 'Versión libre según Jean‑François Millet',
         alt: 'Tres mujeres inclinadas recogen espigas en un campo de trigo dorado; al fondo, almiares y una carreta.' },
-      { id: 3, src: 'imagenes/3.jpeg', w: 960, h: 1268, sala: 'claroscuro', titulo: 'Niños comiendo uvas y melón', referencia: 'Versión libre según Bartolomé Esteban Murillo',
+      { id: 3, w: 960, h: 1268, sala: 'claroscuro', titulo: 'Niños comiendo uvas y melón', ref: 'Versión libre según Bartolomé Esteban Murillo',
         alt: 'Dos niños sentados comen uvas y una rebanada de melón, iluminados desde la izquierda sobre un fondo oscuro.' },
-      { id: 5, src: 'imagenes/5.jpeg', w: 1280, h: 910, sala: 'claroscuro', titulo: 'Cristo con la cruz a cuestas', referencia: 'Versión libre según Tiziano',
+      { id: 5, w: 1280, h: 910, sala: 'claroscuro', titulo: 'Cristo con la cruz a cuestas', ref: 'Versión libre según Tiziano',
         alt: 'Cristo carga el madero de la cruz y gira el rostro hacia el espectador; detrás, en penumbra, un hombre mayor le ayuda.' },
-      { id: 7, src: 'imagenes/7.jpeg', w: 960, h: 1258, sala: 'claroscuro', titulo: 'Caridad romana', referencia: 'En la tradición tenebrista',
+      { id: 7, w: 960, h: 1258, sala: 'claroscuro', titulo: 'Caridad romana', ref: 'En la tradición tenebrista',
         alt: 'Una mujer vestida de rojo sostiene una vela y se inclina hacia un anciano encarcelado, en una escena de luz intensa y fondo oscuro.' },
-      { id: 6, src: 'imagenes/6.jpeg', w: 950, h: 1264, sala: 'raices', titulo: 'Mujer con calabaza', referencia: 'Óleo sobre lienzo',
+      { id: 6, w: 950, h: 1264, sala: 'raices', titulo: 'Mujer con calabaza', ref: null,
         alt: 'Mujer joven de trenza larga y blusa bordada sonríe sosteniendo media calabaza, frente a unos nopales y un cielo de atardecer.' },
-      { id: 8, src: 'imagenes/8.jpeg', w: 1268, h: 960, sala: 'raices', titulo: 'Luna de conejo', referencia: 'Óleo sobre lienzo',
+      { id: 8, w: 1268, h: 960, sala: 'raices', titulo: 'Luna de conejo', ref: null,
         alt: 'Árbol seco de ramas retorcidas frente a una gran luna llena con un conejo sugerido, sobre un cielo nocturno de círculos azules.' }
     ];
 
-    const SALAS = {
-      todas: 'Del campo al claroscuro y de vuelta a casa: el recorrido completo.',
-      tierra: 'Sala I. El trabajo del campo como un acto casi sagrado: sembrar, espigar, detenerse a orar.',
-      claroscuro: 'Sala II. Figuras que emergen de la sombra. La lección barroca de la luz única.',
-      raices: 'Sala III. Lo nuestro: rostros, frutos y una luna que guarda un conejo.'
-    };
+    const SALAS = [
+      { clave: 'tierra', titulo: 'La tierra', color: 'var(--mostaza)', portal: 4, foco: '62% 55%',
+        entrada: 'El trabajo del campo según Millet: sembrar, espigar y detenerse a rezar al caer la tarde.' },
+      { clave: 'claroscuro', titulo: 'Claroscuro', color: 'var(--carmin)', portal: 7, foco: '50% 28%',
+        entrada: 'Figuras que salen de la sombra. La lección barroca de una sola fuente de luz.' },
+      { clave: 'raices', titulo: 'Lo nuestro', color: 'var(--ultramar)', portal: 6, foco: '50% 18%',
+        entrada: 'Rostros, frutos y una luna que guarda un conejo. Las obras más cercanas a casa.' }
+    ];
 
-    const numero = (i) => String(i + 1).padStart(2, '0');
+    const src = (id) => `imagenes/${id}.jpeg`;
+    const autoria = (o) => o.ref || 'Leticia Vázquez Reyes';
 
-    // ---- Muro de obras ----
-    const muro = document.getElementById('muro');
-    OBRAS.forEach((obra, i) => {
-      const art = document.createElement('article');
-      art.className = 'obra revelar';
-      art.dataset.sala = obra.sala;
-      art.innerHTML = `
-        <button class="obra-boton" type="button" aria-label="Ver ${obra.titulo} en grande">
-          <div class="marco"><img src="${obra.src}" width="${obra.w}" height="${obra.h}" loading="lazy" alt="${obra.alt}"></div>
-          <div class="cedula">
-            <span class="num">${numero(i)}</span>
-            <span class="nombre">${obra.titulo}</span>
-            <span>Óleo sobre lienzo</span>
-            <span>${obra.referencia === 'Óleo sobre lienzo' ? 'Leticia Vázquez Reyes' : obra.referencia}</span>
-          </div>
-        </button>`;
-      art.querySelector('button').addEventListener('click', () => abrirVisor(i));
-      muro.appendChild(art);
-    });
+    // ---- Construir colección ----
+    const ancla = document.getElementById('coleccion');
+    const frag = document.createDocumentFragment();
 
-    // ---- Filtros ----
-    const filtros = document.querySelectorAll('.filtro');
-    const descripcionSala = document.getElementById('descripcionSala');
-    let salaActual = 'todas';
-    descripcionSala.textContent = SALAS.todas;
+    SALAS.forEach((sala) => {
+      const portada = OBRAS.find((o) => o.id === sala.portal);
+      const portal = document.createElement('section');
+      portal.className = 'portal';
+      portal.setAttribute('aria-labelledby', `p-${sala.clave}`);
+      portal.innerHTML = `
+        <img src="${src(portada.id)}" alt="" loading="lazy" style="object-position:${sala.foco}">
+        <div class="portal-texto">
+          <h2 class="t-titulo" id="p-${sala.clave}">${sala.titulo}</h2>
+          <p>${sala.entrada}</p>
+          <button class="btn btn--claro" type="button" data-abrir="${OBRAS.find((o) => o.sala === sala.clave).id}">Recorrer la sala</button>
+        </div>`;
+      frag.appendChild(portal);
 
-    filtros.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        salaActual = btn.dataset.sala;
-        filtros.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        descripcionSala.textContent = SALAS[salaActual];
-        muro.querySelectorAll('.obra').forEach((el) => {
-          el.hidden = salaActual !== 'todas' && el.dataset.sala !== salaActual;
-          el.classList.add('visible');
-        });
+      const obras = OBRAS.filter((o) => o.sala === sala.clave);
+      const sec = document.createElement('section');
+      sec.className = 'sala';
+      sec.id = `sala-${sala.clave}`;
+      sec.style.setProperty('--color-sala', sala.color);
+      sec.setAttribute('aria-label', `Obras de la sala ${sala.titulo}`);
+      sec.innerHTML = `
+        <div class="caja"><div class="obras"></div></div>`;
+      const cont = sec.querySelector('.obras');
+      obras.forEach((o) => {
+        const art = document.createElement('article');
+        art.className = 'obra';
+        art.style.setProperty('--prop', (o.w / o.h).toFixed(3));
+        art.innerHTML = `
+          <button type="button" data-abrir="${o.id}" aria-label="Ver ${o.titulo} en grande">
+            <img src="${src(o.id)}" width="${o.w}" height="${o.h}" loading="lazy" alt="${o.alt}">
+          </button>
+          <div class="cedula"><b>${o.titulo}</b><span>Óleo sobre lienzo</span><span>${autoria(o)}</span></div>`;
+        cont.appendChild(art);
       });
+      frag.appendChild(sec);
     });
 
-    const indicesVisibles = () =>
-      OBRAS.map((o, i) => i).filter((i) => salaActual === 'todas' || OBRAS[i].sala === salaActual);
+    frag.appendChild(document.getElementById('t-resto').content.cloneNode(true));
+    ancla.replaceWith(frag);
 
     // ---- Miniaturas de maestros ----
     document.querySelectorAll('.miniaturas').forEach((cont) => {
       cont.dataset.obras.split(',').map(Number).forEach((id) => {
-        const i = OBRAS.findIndex((o) => o.id === id);
+        const o = OBRAS.find((x) => x.id === id);
         const b = document.createElement('button');
         b.type = 'button';
         b.className = 'miniatura';
-        b.setAttribute('aria-label', `Ver ${OBRAS[i].titulo}`);
-        b.innerHTML = `<img src="${OBRAS[i].src}" alt="" loading="lazy" width="64" height="64">`;
-        b.addEventListener('click', () => abrirVisor(i, OBRAS.map((o, k) => k)));
+        b.dataset.abrir = id;
+        b.setAttribute('aria-label', `Ver ${o.titulo}`);
+        b.innerHTML = `<img src="${src(id)}" alt="" loading="lazy" width="72" height="72">`;
         cont.appendChild(b);
       });
     });
 
     // ---- Visor ----
     const visor = document.getElementById('visor');
-    const visorImg = document.getElementById('visorImg');
-    const visorTitulo = document.getElementById('visorTitulo');
-    const visorDetalle = document.getElementById('visorDetalle');
-    const visorContador = document.getElementById('visorContador');
-    const btnRecorrido = document.getElementById('btnRecorrido');
-    let lista = [];
-    let pos = 0;
-    let temporizador = null;
-    let origen = null;
+    const vImg = document.getElementById('visorImg');
+    const vTit = document.getElementById('visorTitulo');
+    const vDet = document.getElementById('visorDetalle');
+    const vCont = document.getElementById('visorContador');
+    const btnAuto = document.getElementById('btnAuto');
+    let pos = 0, reloj = null, origen = null;
 
     function mostrar() {
-      const obra = OBRAS[lista[pos]];
-      visorImg.style.animation = 'none';
-      void visorImg.offsetWidth;
-      visorImg.style.animation = '';
-      visorImg.src = obra.src;
-      visorImg.alt = obra.alt;
-      visorTitulo.textContent = obra.titulo;
-      visorDetalle.textContent = obra.referencia === 'Óleo sobre lienzo'
-        ? 'Óleo sobre lienzo · Leticia Vázquez Reyes'
-        : `Óleo sobre lienzo · ${obra.referencia}`;
-      visorContador.textContent = `${numero(pos)} / ${numero(lista.length - 1)}`;
-      const sig = OBRAS[lista[(pos + 1) % lista.length]];
-      new Image().src = sig.src;
+      const o = OBRAS[pos];
+      vImg.src = src(o.id);
+      vImg.alt = o.alt;
+      vTit.textContent = o.titulo;
+      vDet.textContent = `Óleo sobre lienzo. ${autoria(o)}`;
+      vCont.textContent = `${pos + 1} de ${OBRAS.length}`;
+      new Image().src = src(OBRAS[(pos + 1) % OBRAS.length].id);
     }
-
-    function abrirVisor(indice, conjunto) {
-      lista = conjunto || indicesVisibles();
-      pos = Math.max(0, lista.indexOf(indice));
+    function abrir(id) {
+      pos = Math.max(0, OBRAS.findIndex((o) => o.id === Number(id)));
       origen = document.activeElement;
       mostrar();
       if (!visor.open) visor.showModal();
       document.body.style.overflow = 'hidden';
     }
+    function mover(d) { pos = (pos + d + OBRAS.length) % OBRAS.length; mostrar(); }
+    function parar() { clearInterval(reloj); reloj = null; btnAuto.setAttribute('aria-pressed', 'false'); }
 
-    function mover(delta) {
-      pos = (pos + delta + lista.length) % lista.length;
-      mostrar();
-    }
-
-    function detenerRecorrido() {
-      clearInterval(temporizador);
-      temporizador = null;
-      btnRecorrido.setAttribute('aria-pressed', 'false');
-    }
-
-    function alternarRecorrido() {
-      if (temporizador) return detenerRecorrido();
-      btnRecorrido.setAttribute('aria-pressed', 'true');
-      temporizador = setInterval(() => mover(1), 5000);
-    }
-
-    visor.addEventListener('close', () => {
-      detenerRecorrido();
-      document.body.style.overflow = '';
-      if (origen) origen.focus();
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-abrir]');
+      if (b) abrir(b.dataset.abrir);
     });
-
+    btnAuto.addEventListener('click', () => {
+      if (reloj) return parar();
+      btnAuto.setAttribute('aria-pressed', 'true');
+      reloj = setInterval(() => mover(1), 5000);
+    });
     document.getElementById('visorCerrar').addEventListener('click', () => visor.close());
-    document.getElementById('visorPrev').addEventListener('click', () => { detenerRecorrido(); mover(-1); });
-    document.getElementById('visorSig').addEventListener('click', () => { detenerRecorrido(); mover(1); });
-    btnRecorrido.addEventListener('click', alternarRecorrido);
-
-    visor.addEventListener('click', (e) => {
-      if (e.target === visor || e.target.tagName === 'FIGURE') visor.close();
-    });
-
+    document.getElementById('visorPrev').addEventListener('click', () => { parar(); mover(-1); });
+    document.getElementById('visorSig').addEventListener('click', () => { parar(); mover(1); });
+    visor.addEventListener('close', () => { parar(); document.body.style.overflow = ''; if (origen) origen.focus(); });
+    visor.addEventListener('click', (e) => { if (e.target === visor || e.target.tagName === 'FIGURE') visor.close(); });
     visor.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') { detenerRecorrido(); mover(1); }
-      if (e.key === 'ArrowLeft') { detenerRecorrido(); mover(-1); }
+      if (e.key === 'ArrowRight') { parar(); mover(1); }
+      if (e.key === 'ArrowLeft') { parar(); mover(-1); }
     });
-
-    let toqueX = null;
-    visor.addEventListener('touchstart', (e) => { toqueX = e.touches[0].clientX; }, { passive: true });
+    let x0 = null;
+    visor.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     visor.addEventListener('touchend', (e) => {
-      if (toqueX === null) return;
-      const dx = e.changedTouches[0].clientX - toqueX;
-      if (Math.abs(dx) > 50) { detenerRecorrido(); mover(dx < 0 ? 1 : -1); }
-      toqueX = null;
-    });
-
-    document.getElementById('btnRecorridoHero').addEventListener('click', () => {
-      abrirVisor(0, OBRAS.map((o, i) => i));
-      alternarRecorrido();
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) { parar(); mover(dx < 0 ? 1 : -1); }
+      x0 = null;
     });
 
     // ---- Lupa ----
     const zona = document.getElementById('lupaZona');
     const lupa = document.getElementById('lupa');
-    const lupaImg = zona.querySelector('img');
     const AUMENTO = 2.6;
-    lupa.style.backgroundImage = `url(${lupaImg.src})`;
-
+    lupa.style.backgroundImage = `url(${src(8)})`;
     function moverLupa(e) {
       const r = zona.getBoundingClientRect();
       const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
@@ -1285,18 +845,17 @@
     // ---- Menú móvil ----
     const btnMenu = document.getElementById('btnMenu');
     const menu = document.getElementById('menu');
+    function cerrarMenu() {
+      menu.classList.remove('abierto');
+      btnMenu.setAttribute('aria-expanded', 'false');
+      btnMenu.setAttribute('aria-label', 'Abrir menú');
+    }
     btnMenu.addEventListener('click', () => {
       const abierto = menu.classList.toggle('abierto');
       btnMenu.setAttribute('aria-expanded', String(abierto));
       btnMenu.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
     });
-    menu.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') {
-        menu.classList.remove('abierto');
-        btnMenu.setAttribute('aria-expanded', 'false');
-        btnMenu.setAttribute('aria-label', 'Abrir menú');
-      }
-    });
+    menu.addEventListener('click', (e) => { if (e.target.tagName === 'A') cerrarMenu(); });
 
     // ---- Formulario ----
     const form = document.getElementById('formulario');
@@ -1305,22 +864,11 @@
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         const d = new FormData(form);
-        const asunto = `${d.get('motivo')} — ${d.get('nombre')}`;
+        const asunto = `${d.get('motivo')}: ${d.get('nombre')}`;
         const cuerpo = `${d.get('mensaje')}\n\n${d.get('nombre')}\n${d.get('correo')}`;
         window.location.href = `mailto:${form.dataset.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
       });
     }
-
-    // ---- Aparición al desplazar ----
-    const observador = new IntersectionObserver((entradas) => {
-      entradas.forEach((en) => {
-        if (en.isIntersecting) {
-          en.target.classList.add('visible');
-          observador.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    document.querySelectorAll('.revelar').forEach((el) => observador.observe(el));
 
     document.getElementById('anio').textContent = new Date().getFullYear();
   </script>
