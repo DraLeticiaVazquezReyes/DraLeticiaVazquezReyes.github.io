@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#f5edcf">
   <meta property="og:title" content="Leticia Vázquez Reyes · Obra al óleo">
   <meta property="og:description" content="Ocho obras al óleo en tres salas: la tierra, el claroscuro y lo nuestro.">
-  <meta property="og:image" content="imagenes/4.jpeg">
+  <meta property="og:image" content="https://draleticiavazquezreyes.github.io/imagenes/4.jpeg">
+  <meta property="og:url" content="https://draleticiavazquezreyes.github.io/">
+  <link rel="canonical" href="https://draleticiavazquezreyes.github.io/">
   <meta property="og:type" content="website">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +24,7 @@
       --tinta: #000;
       --tinta-2: #3d3a30;
       --mostaza: #d4a020;
+      --ocre: #8f640a;
       --carmin: #9f1a1d;
       --ultramar: #1c3784;
       --blanco: #fffdf4;
@@ -348,7 +351,7 @@
       font-size: clamp(3.6rem, 6vw, 5.2rem);
       line-height: 0.85;
       letter-spacing: -0.04em;
-      color: var(--mostaza);
+      color: var(--ocre);
       margin-bottom: 16px;
     }
     .paso h3 { font-weight: 700; font-size: 1.35rem; line-height: 1.1; margin-bottom: 8px; }
@@ -472,8 +475,8 @@
     <nav aria-label="Principal">
       <ul class="nav" id="menu">
         <li><a href="#coleccion">Colección</a></li>
-        <li><a href="#destacada">Luna de conejo</a></li>
         <li><a href="#maestros">Maestros</a></li>
+        <li><a href="#destacada">Luna de conejo</a></li>
         <li><a href="#proceso">El taller</a></li>
         <li><a href="#encargos">Encargos</a></li>
       </ul>
@@ -531,27 +534,6 @@
   </footer>
 
   <template id="t-resto">
-    <section class="destacada" id="destacada" aria-labelledby="t-destacada">
-      <div class="caja">
-        <div>
-          <h2 class="t-titulo" id="t-destacada">Luna de conejo</h2>
-          <p class="t-grande">Un árbol seco se retuerce frente a una luna enorme. Dentro de ella, apenas sugerido, está el conejo que la tradición mesoamericana ve en la luna llena.</p>
-          <dl>
-            <dt>Técnica</dt><dd>Óleo sobre lienzo</dd>
-            <dt>Paleta</dt><dd>Azul ultramar, azul de Prusia y blancos cálidos en el halo</dd>
-            <dt>Fíjate en</dt><dd>Los círculos del cielo y el rostro del conejo</dd>
-          </dl>
-        </div>
-        <div>
-          <div class="lupa-zona" id="lupaZona">
-            <img src="imagenes/8.jpeg" width="1268" height="960" loading="lazy" alt="Árbol seco de ramas retorcidas frente a una gran luna llena con un conejo sugerido, sobre un cielo nocturno de círculos azules y montañas al fondo.">
-            <div class="lupa" id="lupa" aria-hidden="true"></div>
-          </div>
-          <p class="lupa-ayuda">Pasa el cursor o el dedo sobre la pintura para verla de cerca.</p>
-        </div>
-      </div>
-    </section>
-
     <section class="maestros" id="maestros" aria-labelledby="t-maestros">
       <div class="caja">
         <h2 class="t-titulo" id="t-maestros">Los maestros con los que aprende</h2>
@@ -577,6 +559,27 @@
             <p>Herederos de Caravaggio: figuras que salen de la oscuridad total, iluminadas por una sola fuente, a veces una vela.</p>
             <div class="miniaturas" data-obras="7"></div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="destacada" id="destacada" aria-labelledby="t-destacada">
+      <div class="caja">
+        <div>
+          <h2 class="t-titulo" id="t-destacada">Luna de conejo</h2>
+          <p class="t-grande">Un árbol seco se retuerce frente a una luna enorme. Dentro de ella, apenas sugerido, está el conejo que la tradición mesoamericana ve en la luna llena.</p>
+          <dl>
+            <dt>Técnica</dt><dd>Óleo sobre lienzo</dd>
+            <dt>Paleta</dt><dd>Azul ultramar, azul de Prusia y blancos cálidos en el halo</dd>
+            <dt>Fíjate en</dt><dd>Los círculos del cielo y el rostro del conejo</dd>
+          </dl>
+        </div>
+        <div>
+          <div class="lupa-zona" id="lupaZona">
+            <img src="imagenes/8.jpeg" width="1268" height="960" loading="lazy" alt="Árbol seco de ramas retorcidas frente a una gran luna llena con un conejo sugerido, sobre un cielo nocturno de círculos azules y montañas al fondo.">
+            <div class="lupa" id="lupa" aria-hidden="true"></div>
+          </div>
+          <p class="lupa-ayuda">Pasa el cursor o el dedo sobre la pintura para verla de cerca.</p>
         </div>
       </div>
     </section>
@@ -712,10 +715,11 @@
     const ancla = document.getElementById('coleccion');
     const frag = document.createDocumentFragment();
 
-    SALAS.forEach((sala) => {
+    SALAS.forEach((sala, i) => {
       const portada = OBRAS.find((o) => o.id === sala.portal);
       const portal = document.createElement('section');
       portal.className = 'portal';
+      if (i === 0) portal.id = 'coleccion';
       portal.setAttribute('aria-labelledby', `p-${sala.clave}`);
       portal.innerHTML = `
         <img src="${src(portada.id)}" alt="" loading="lazy" style="object-position:${sala.foco}">
